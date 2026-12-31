@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYNARA WORKSPACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+  <!-- Interactive Cursor Spotlight -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Ambient Background & Blue Wave -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <svg class="hero-wave" viewBox="0 0 1200 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 280 C 260 190, 520 340, 820 180 C 980 95, 1100 130, 1200 80 L 1200 420 L 0 420 Z" fill="url(#waveGrad1)" opacity="0.22"/>
+    <path d="M0 320 C 310 240, 590 360, 890 210 C 1030 140, 1130 175, 1200 130" stroke="url(#waveStroke)" stroke-width="1.5" opacity="0.45"/>
+    <path d="M0 350 C 340 270, 620 385, 930 235 C 1060 170, 1145 200, 1200 165" stroke="url(#waveStroke)" stroke-width="1" opacity="0.28"/>
+    <defs>
+      <linearGradient id="waveGrad1" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0"/>
+        <stop offset="55%" stop-color="#2563eb" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.65"/>
+      </linearGradient>
+      <linearGradient id="waveStroke" x1="0" y1="200" x2="1200" y2="120" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="dashboard-layout">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="brand-badge" aria-hidden="true">GW</div>
+          <div class="brand-name-wrap">
+            <span class="brand-name-main">GYNARA</span>
+            <span class="brand-name-sub">WORKSPACE</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Menu utama">
+          <button type="button" class="nav-item active" data-view="overview">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+            <span>Overview</span>
+          </button>
+          <button type="button" class="nav-item" data-view="todo">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+            <span>To-Do List</span>
+          </button>
+          <button type="button" class="nav-item" data-view="wishlist">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-8.7C1 8.9 3.3 5 7.2 5c2.1 0 3.7 1.1 4.8 2.6C13.1 6.1 14.7 5 16.8 5 20.7 5 23 8.9 21.3 12.3 19 16.6 12 21 12 21z"/></svg>
+            <span>Wishlist</span>
+          </button>
+          <button type="button" class="nav-item" data-view="spotify">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 10.5c2.8-.8 5.8-.6 8.3.6M8.7 13.5c2.2-.6 4.6-.4 6.6.5M9.5 16.3c1.6-.4 3.4-.3 4.8.3"/></svg>
+            <span>Spotify</span>
+          </button>
+          <button type="button" class="nav-item" data-view="youtube">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>
+            <span>YouTube</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="profile-card">
+          <div class="profile-avatar" aria-hidden="true">G</div>
+          <div class="profile-meta">
+            <div class="profile-title">Personal Space</div>
+            <div class="profile-sub">GYNARA</div>
+          </div>
+        </div>
+        <div class="sidebar-tagline">
+          <span>Dream • Plan • Achieve</span>
+          <span class="tagline-bar"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-stage">
+      <!-- Top Utility Bar -->
+      <header class="stage-topbar">
+        <div class="date-pill glass-pill">
+          <svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span id="currentDateText">Memuat tanggal...</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="top-icon-btn" id="fullscreenBtn" title="Layar Penuh" aria-label="Layar Penuh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <div class="user-dot-avatar" title="GYNARA WORKSPACE">
+            <span>GW</span>
+            <i class="online-dot"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Greeting + Featured Glass Clock -->
+      <section class="hero-row">
+        <div class="hero-section">
+          <p class="hero-greeting">
+            <span class="mask-wrap"><span class="mask-text hero-reveal-sub" id="greetingText">Selamat datang, 👋</span></span>
+          </p>
+          <h1 class="hero-headline">
+            <span class="mask-wrap"><span class="mask-text hero-reveal">Your space. <span class="text-blue-accent">Your pace.</span></span></span>
+          </h1>
+          <p class="hero-caption">
+            <span class="mask-wrap"><span class="mask-text hero-reveal-sub">Ruang kecil untuk semua hal penting hari ini.</span></span>
+          </p>
+          <div class="hero-accent-line"></div>
+        </div>
+
+        <div class="clock-widget card" aria-label="Jam digital langsung">
+          <div class="clock-widget-top">
+            <span class="clock-live-tag">
+              <span class="clock-dot" aria-hidden="true"></span>
+              LIVE TIME
+            </span>
+            <span class="clock-tz" id="clockTimezone">WIB</span>
+          </div>
+
+          <div class="clock-digits-row">
+            <div class="clock-hm">
+              <span id="clockHours">--</span><span class="clock-colon">:</span><span id="clockMinutes">--</span>
+            </div>
+            <div class="clock-sec-badge" id="clockSeconds">--</div>
+          </div>
+
+          <div class="clock-sec-track" aria-hidden="true">
+            <div class="clock-sec-fill" id="clockSecFill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Summary Stat Cards -->
+      <section class="summary-row" aria-label="Ringkasan">
+        <button type="button" class="summary-card stagger-header" data-jump="todo">
+          <div class="summary-icon icon-blue">✓</div>
+          <div class="summary-info">
+            <span class="summary-label">Tasks</span>
+            <span class="summary-value" id="statTodo">0 / 0 completed</span>
+          </div>
+          <span class="summary-arrow">›</span>
+        </button>
+
+        <button type="button" class="summary-card stagger-header" data-jump="wishlist">
+          <div class="summary-icon icon-pink">♡</div>
+          <div class="summary-info">
+            <span class="summary-label">Wishlist</span>
+            <span class="summary-value" id="statWish">0 / 0 achieved</span>
+          </div>
+          <span class="summary-arrow">›</span>
+        </button>
+
+        <button type="button" class="summary-card stagger-header" data-jump="spotify">
+          <div class="summary-icon icon-spotify">♫</div>
+          <div class="summary-info">
+            <span class="summary-label">Music</span>
+            <span class="summary-value summary-spotify-val">
+              <span id="spotifyStatusText">Not connected</span>
+              <span class="status-dot" id="spotifyStatusDot"></span>
+            </span>
+          </div>
+          <span class="summary-arrow">›</span>
+        </button>
+      </section>
+
+      <!-- Main 2-Column Content Grid -->
+      <main class="content-grid" id="contentGrid">
+        <!-- LEFT STACK: To-Do + Wishlist -->
+        <div class="left-stack">
+          <!-- 1. TODAY'S FOCUS (TO-DO LIST) -->
+          <section class="card panel panel-todo stagger-panel" id="todo-section" aria-labelledby="todo-heading">
+            <div class="card-top-row">
+              <div class="card-title-wrap">
+                <div class="card-badge badge-blue">✓</div>
+                <div>
+                  <h2 id="todo-heading" class="panel-title">
+                    <span class="mask-wrap"><span class="mask-text panel-reveal">Today's focus</span></span>
+                  </h2>
+                  <p class="panel-desc">Selesaikan hal penting hari ini.</p>
+                </div>
+              </div>
+
+              <div class="card-progress-group">
+                <span class="pct-pill" id="todoPctBadge">0%</span>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill fill-blue" id="todoProgressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <form id="todoForm" class="pill-input-bar" autocomplete="off">
+              <span class="input-prefix">+</span>
+              <input
+                type="text"
+                id="todoInput"
+                class="bare-input"
+                placeholder="Tambah tugas baru..."
+                maxlength="140"
+                required
+              />
+              <button type="submit" class="btn-add">Add</button>
+            </form>
+
+            <div class="panel-toolbar">
+              <div class="filter-tabs" role="tablist" aria-label="Filter tugas">
+                <button type="button" class="filter-btn active" data-todo-filter="all">Semua</button>
+                <button type="button" class="filter-btn" data-todo-filter="active">Aktif</button>
+                <button type="button" class="filter-btn" data-todo-filter="completed">Selesai</button>
+              </div>
+              <button type="button" class="btn-ghost btn-sm" id="clearCompletedTodosBtn">Bersihkan Selesai</button>
+            </div>
+
+            <ul id="todoList" class="item-list" aria-live="polite"></ul>
+            <div id="todoEmpty" class="empty-illustrated hidden">
+              <svg class="empty-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="14" y="10" width="32" height="42" rx="6" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+                <rect x="22" y="6" width="16" height="8" rx="3" fill="#38bdf8"/>
+                <path d="M22 24h16M22 32h12M22 40h10" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="46" cy="44" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                <path d="M46 39v5l3 2" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div class="empty-title">Belum ada tugas!</div>
+              <div class="empty-sub">Tambahkan tugas pertamamu di atas untuk memulai.</div>
+            </div>
+          </section>
+
+          <!-- 2. WISHLIST -->
+          <section class="card panel panel-wish stagger-panel" id="wishlist-section" aria-labelledby="wishlist-heading">
+            <div class="card-top-row">
+              <div class="card-title-wrap">
+                <div class="card-badge badge-pink">♥</div>
+                <div>
+                  <h2 id="wishlist-heading" class="panel-title">
+                    <span class="mask-wrap"><span class="mask-text panel-reveal">Wishlist</span></span>
+                  </h2>
+                  <p class="panel-desc">Hal-hal yang ingin Anda capai.</p>
+                </div>
+              </div>
+
+              <div class="card-progress-group">
+                <span class="pct-pill pct-pink" id="wishPctBadge">0%</span>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill fill-pink" id="wishProgressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <form id="wishlistForm" class="wish-input-stack" autocomplete="off">
+              <div class="pill-input-bar">
+                <span class="input-prefix">☆</span>
+                <input
+                  type="text"
+                  id="wishTitleInput"
+                  class="bare-input"
+                  placeholder="Tambah keinginan baru..."
+                  maxlength="120"
+                  required
+                />
+                <input
+                  type="text"
+                  id="wishNoteInput"
+                  class="bare-input bare-input-note"
+                  placeholder="Catatan (opsional)"
+                  maxlength="100"
+                />
+                <button type="submit" class="btn-add">Add</button>
+              </div>
+            </form>
+
+            <div class="panel-toolbar">
+              <div class="filter-tabs" role="tablist" aria-label="Filter wishlist">
+                <button type="button" class="filter-btn active" data-wish-filter="all">Semua</button>
+                <button type="button" class="filter-btn" data-wish-filter="pending">Diinginkan</button>
+                <button type="button" class="filter-btn" data-wish-filter="achieved">Tercapai</button>
+              </div>
+            </div>
+
+            <ul id="wishList" class="item-list wish-card-grid" aria-live="polite"></ul>
+            <div id="wishEmpty" class="empty-illustrated hidden">
+              <svg class="empty-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="14" y="26" width="36" height="26" rx="5" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+                <rect x="11" y="19" width="42" height="9" rx="3" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+                <path d="M32 19v33" stroke="#38bdf8" stroke-width="3"/>
+                <path d="M32 19c-4-7-12-6-11 0 1 4 7 2 11 0zm0 0c4-7 12-6 11 0-1 4-7 2-11 0z" fill="#60a5fa"/>
+              </svg>
+              <div class="empty-title">Wishlist masih kosong!</div>
+              <div class="empty-sub">Tulis impian atau barang yang ingin Anda wujudkan.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: SPOTIFY MUSIC -->
+        <section class="card panel spotify-panel stagger-panel" id="spotify-section" aria-labelledby="spotify-heading">
+          <div class="card-top-row">
+            <div class="card-title-wrap">
+              <div class="card-badge badge-spotify">♫</div>
+              <div>
+                <h2 id="spotify-heading" class="panel-title">
+                  <span class="mask-wrap"><span class="mask-text panel-reveal">Spotify Music</span></span>
+                </h2>
+              </div>
+            </div>
+
+            <div class="spotify-top-right">
+              <span class="now-playing-pill" id="nowPlayingBadge">
+                <span class="np-dot"></span>
+                <span id="npBadgeText">Offline</span>
+              </span>
+              <button type="button" class="btn-ghost btn-sm hidden" id="spotifyLogoutBtn">Keluar</button>
+            </div>
+          </div>
+
+          <!-- Warning for file:// or localhost -->
+          <div id="spotifyOriginWarning" class="alert-box alert-warning hidden"></div>
+
+          <!-- Spotify Login / Setup View -->
+          <div id="spotifyAuthView" class="spotify-auth-view">
+            <div class="spotify-hero">
+              <div class="spotify-logo-circle" aria-hidden="true">♫</div>
+              <h3>Hubungkan Akun Spotify</h3>
+              <p>
+                Masukkan <strong>Client ID</strong> dari Spotify Developer Dashboard Anda, lalu login untuk memutar lagu dan melihat lirik langsung.
+              </p>
+            </div>
+
+            <div class="setup-box">
+              <label for="spotifyClientIdInput" class="field-label">Spotify Client ID</label>
+              <input
+                type="text"
+                id="spotifyClientIdInput"
+                class="text-input"
+                placeholder="Contoh: 1a2b3c4d5e6f7g8h9i0j..."
+                spellcheck="false"
+              />
+
+              <div class="redirect-info">
+                <span class="field-label">Redirect URI (salin ke Spotify Dashboard):</span>
+                <div class="copy-row">
+                  <code id="redirectUriDisplay" class="code-pill"></code>
+                  <button type="button" class="btn-ghost btn-sm" id="copyRedirectBtn">Salin</button>
+                </div>
+              </div>
+
+              <button type="button" class="btn-spotify" id="spotifyLoginBtn">
+                Login dengan Spotify
+              </button>
+            </div>
+          </div>
+
+          <!-- Spotify Connected View -->
+          <div id="spotifyPlayerView" class="spotify-player-view hidden">
+            <div id="spotifyAlert" class="alert-box hidden"></div>
+
+            <!-- Now Playing Block with Live Motion Graphic Canvas -->
+            <div class="now-playing-hero np-motion-stage" id="npMotionStage">
+              <canvas id="spotifyMotionCanvas" class="np-motion-canvas" aria-hidden="true"></canvas>
+              <div class="np-cover-wrap" id="npCoverWrap">
+                <img
+                  id="npCover"
+                  class="np-cover"
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='14' fill='%230f2854'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2360a5fa' font-size='32' font-family='sans-serif'%3E%E2%99%AB%3C/text%3E%3C/svg%3E"
+                  alt="Sampul lagu"
+                />
+              </div>
+
+              <div class="np-info-col">
+                <div id="npTitle" class="np-title">Belum ada lagu diputar</div>
+                <div id="npArtist" class="np-artist">Pilih lagu atau playlist di bawah</div>
+                <div id="npDevice" class="np-device">Menyiapkan pemutar...</div>
+
+                <div class="progress-wrap">
+                  <input
+                    type="range"
+                    id="npProgressBar"
+                    class="range-slider progress-slider"
+                    min="0"
+                    max="100"
+                    value="0"
+                    aria-label="Progres lagu"
+                  />
+                  <div class="time-row">
+                    <span id="npCurrentTime" class="time-label">0:00</span>
+                    <span id="npDuration" class="time-label">0:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Motion Lirik -->
+            <div class="motion-stage" id="motionStage">
+              <canvas id="lyricMotionCanvas" class="motion-canvas" role="img" aria-label="Animasi tipografi lirik lagu"></canvas>
+              <div class="motion-controls">
+                <button type="button" class="btn-ghost btn-sm" id="motionLayoutBtn">Layout</button>
+                <button type="button" class="btn-ghost btn-sm" id="motionThemeBtn">Latar</button>
+                <button type="button" class="btn-ghost btn-sm" id="motionFullBtn">Layar penuh</button>
+              </div>
+            </div>
+
+            <!-- Transport & Volume Controls -->
+            <div class="transport-bar">
+              <button type="button" class="btn-lyrics-pill" id="quickLyricsBtn" title="Lihat Lirik">
+                Lirik
+              </button>
+
+              <div class="transport-buttons">
+                <button type="button" class="ctrl-btn" id="prevTrackBtn" title="Sebelumnya" aria-label="Lagu sebelumnya">⏮</button>
+                <button type="button" class="ctrl-btn ctrl-play" id="playPauseBtn" title="Putar / Jeda" aria-label="Putar atau jeda">▶</button>
+                <button type="button" class="ctrl-btn" id="nextTrackBtn" title="Berikutnya" aria-label="Lagu berikutnya">⏭</button>
+              </div>
+
+              <div class="volume-control">
+                <button type="button" class="ctrl-btn ctrl-vol-icon" id="muteBtn" title="Bisukan / Nyalakan suara" aria-label="Bisukan suara">🔊</button>
+                <input
+                  type="range"
+                  id="volumeSlider"
+                  class="range-slider volume-slider"
+                  min="0"
+                  max="100"
+                  value="70"
+                  aria-label="Volume"
+                />
+              </div>
+            </div>
+
+            <!-- Tabs: Cari Lagu vs Queue vs Lirik Lagu -->
+            <div class="spotify-view-tabs spotify-tabs-3" role="tablist" aria-label="Tampilan musik">
+              <button type="button" class="view-tab-btn active" data-spotify-tab="search">Cari</button>
+              <button type="button" class="view-tab-btn" data-spotify-tab="queue">Queue <span id="queueCountBadge" class="tab-count-badge">0</span></button>
+              <button type="button" class="view-tab-btn" data-spotify-tab="lyrics">Lirik</button>
+            </div>
+
+            <!-- TAB 1: SEARCH -->
+            <div id="spotifySearchTab" class="spotify-tab-pane">
+              <form id="spotifySearchForm" class="pill-input-bar pill-input-sm" autocomplete="off">
+                <span class="input-prefix">🔍</span>
+                <input
+                  type="text"
+                  id="spotifySearchInput"
+                  class="bare-input"
+                  placeholder="Cari lagu atau playlist..."
+                  required
+                />
+                <div class="search-type-inline">
+                  <button type="button" class="chip-btn active" data-search-type="track">Lagu</button>
+                  <button type="button" class="chip-btn" data-search-type="playlist">Playlist</button>
+                </div>
+                <button type="submit" class="btn-add btn-add-sm">Cari</button>
+              </form>
+
+              <div id="spotifyResults" class="spotify-results">
+                <div class="empty-state">Ketik judul lagu, artis, atau nama playlist lalu tekan Cari.</div>
+              </div>
+            </div>
+
+            <!-- TAB 2: QUEUE -->
+            <div id="spotifyQueueTab" class="spotify-tab-pane hidden">
+              <div class="lyrics-header-bar">
+                <span class="lyrics-track-badge">Antrean Berikutnya (Auto-Next Aktif)</span>
+                <button type="button" class="btn-ghost btn-sm" id="clearQueueBtn">Kosongkan</button>
+              </div>
+              <div id="spotifyQueueList" class="spotify-results">
+                <div class="empty-state">Queue masih kosong. Klik tombol <strong>+ Q</strong> pada hasil pencarian lagu untuk menambahkan ke antrean.</div>
+              </div>
+            </div>
+
+            <!-- TAB 3: LYRICS -->
+            <div id="spotifyLyricsTab" class="spotify-tab-pane hidden">
+              <div class="lyrics-header-bar">
+                <span id="lyricsTrackBadge" class="lyrics-track-badge">Belum ada lagu diputar</span>
+                <button type="button" class="btn-ghost btn-sm" id="refreshLyricsBtn">Muat Ulang</button>
+              </div>
+              <div id="lyricsContainer" class="lyrics-container">
+                <div class="empty-state">Putar lagu terlebih dahulu untuk menampilkan liriknya di sini.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- YOUTUBE EMBED & SAVED VIDEOS -->
+      <section class="card panel youtube-panel stagger-panel" id="youtube-section" aria-labelledby="youtube-heading">
+        <div class="card-top-row">
+          <div class="card-title-wrap">
+            <div class="card-badge badge-youtube">▶</div>
+            <div>
+              <h2 id="youtube-heading" class="panel-title">
+                <span class="mask-wrap"><span class="mask-text panel-reveal">YouTube Player</span></span>
+              </h2>
+              <p class="panel-desc">Tempel link video atau playlist YouTube untuk diputar langsung di workspace.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-ghost btn-sm hidden" id="closeYoutubePlayerBtn">Tutup Video</button>
+        </div>
+
+        <form id="youtubeForm" class="pill-input-bar yt-input-bar" autocomplete="off">
+          <span class="input-prefix">▶</span>
+          <input
+            type="text"
+            id="youtubeUrlInput"
+            class="bare-input"
+            placeholder="Tempel link YouTube (contoh: https://youtu.be/... atau playlist)"
+            required
+          />
+          <input
+            type="text"
+            id="youtubeTitleInput"
+            class="bare-input bare-input-note"
+            placeholder="Judul / label (opsional)"
+            maxlength="80"
+          />
+          <button type="submit" class="btn-add btn-yt">Putar & Simpan</button>
+        </form>
+
+        <div id="youtubePlayerError" class="alert-box alert-error hidden"></div>
+
+        <div class="yt-layout-grid">
+          <div class="yt-frame-wrap" id="youtubeFrameWrap">
+            <div class="yt-placeholder" id="youtubePlaceholder">
+              <div class="yt-play-icon" aria-hidden="true">▶</div>
+              <div class="empty-title">Belum ada video diputar</div>
+              <div class="empty-sub">Tempel link YouTube di atas atau pilih dari daftar tersimpan di samping.</div>
+            </div>
+            <iframe
+              id="youtubeIframe"
+              class="yt-iframe hidden"
+              title="YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="yt-saved-col">
+            <div class="yt-saved-header">Video & Playlist Tersimpan</div>
+            <ul id="youtubeSavedList" class="yt-saved-list" aria-live="polite"></ul>
+            <div id="youtubeSavedEmpty" class="empty-state">
+              Belum ada link YouTube tersimpan.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi seluler">
+    <button type="button" class="mobile-nav-btn active" data-view="overview">Overview</button>
+    <button type="button" class="mobile-nav-btn" data-view="todo">To-Do</button>
+    <button type="button" class="mobile-nav-btn" data-view="wishlist">Wishlist</button>
+    <button type="button" class="mobile-nav-btn" data-view="spotify">Spotify</button>
+    <button type="button" class="mobile-nav-btn" data-view="youtube">YouTube</button>
+  </nav>
+
+  <!-- GSAP for smooth stagger & text mask reveal animations -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="app.js?v=8"></script>
+  <script src="spotify.js?v=9"></script>
+  <script src="motion.js?v=9"></script>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
